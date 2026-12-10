@@ -477,7 +477,8 @@ body::before {
   overflow: hidden;
   border-left: 1px solid var(--hub-line);
   background:
-    linear-gradient(180deg, rgba(0, 229, 255, 0.06), transparent 36%),
+    linear-gradient(180deg, rgba(9, 11, 16, 0.08), rgba(9, 11, 16, 0.36)),
+    url('/images/cla-background.jpg') center / cover no-repeat,
     #080b10;
 }
 
@@ -642,7 +643,7 @@ body::before {
   overflow: hidden;
   background:
     linear-gradient(90deg, rgba(9, 11, 16, 0.3), rgba(9, 11, 16, 0.82)),
-    url('/images/cla-detail.svg') center / cover;
+    url('/images/cla-background.jpg') center / cover;
 }
 
 .hub-feature-thumb::after {

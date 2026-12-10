@@ -3,7 +3,7 @@ title: "Road trip with the CLA"
 slug: "road-trip-with-the-cla"
 pubDate: 2027-01-09
 description: "A long-distance trip that tested comfort, practicality and the current setup."
-featuredImage: "/images/cla-road.svg"
+featuredImage: "/images/cla-background.jpg"
 category: "Road stories"
 tags: ["Road trip", "Travel"]
 relatedMods: ["tailored-all-weather-mats", "paint-protection-film"]

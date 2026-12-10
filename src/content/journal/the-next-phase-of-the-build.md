@@ -3,7 +3,7 @@ title: "The next phase of the build"
 slug: "the-next-phase-of-the-build"
 pubDate: 2026-10-11
 description: "A measured look at the next changes, and the things that will stay untouched."
-featuredImage: "/images/cla-detail.svg"
+featuredImage: "/images/cla-background.jpg"
 category: "Build notes"
 tags: ["Plan", "Project car"]
 relatedMods: ["progressive-road-springs", "road-brake-pad-set"]

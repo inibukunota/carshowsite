@@ -3,7 +3,7 @@ title: "Finally changed the wheels"
 slug: "finally-changed-the-wheels"
 pubDate: 2026-08-18
 description: "Why a set of forged wheels became the first major change to the CLA."
-featuredImage: "/images/cla-wheels.svg"
+featuredImage: "/images/cla-background.jpg"
 category: "Build notes"
 tags: ["Wheels", "First modification"]
 relatedMods: ["19-inch-forged-wheels", "road-oriented-summer-tyres"]

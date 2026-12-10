@@ -18,7 +18,7 @@
       { "label": "Inlet finish", "value": "Matte black" },
       { "label": "Service interval", "value": "Inspect every 10,000 km" }
     ],
-    "images": ["/images/cla-detail.svg", "/images/cla-hero.svg"],
+    "images": ["/images/cla-background.jpg"],
     "productUrl": "https://example.com/fictional-intake"
   },
   {
@@ -40,7 +40,7 @@
       { "label": "Primary focus", "value": "Throttle response and torque delivery" },
       { "label": "Monitoring", "value": "Data logging after each service" }
     ],
-    "images": ["/images/cla-detail.svg", "/images/cla-hero.svg"]
+    "images": ["/images/cla-background.jpg"]
   },
   {
     "id": "drivetrain-shifter",
@@ -61,7 +61,7 @@
       { "label": "Finish", "value": "Brushed graphite" },
       { "label": "Installation", "value": "Reversible selector insert" }
     ],
-    "images": ["/images/cla-detail.svg"]
+    "images": ["/images/cla-background.jpg"]
   },
   {
     "id": "wheels-forged",
@@ -84,7 +84,7 @@
       { "label": "Construction", "value": "Forged monoblock" },
       { "label": "Finish", "value": "Satin graphite" }
     ],
-    "images": ["/images/cla-wheels.svg", "/images/cla-hero.svg"],
+    "images": ["/images/cla-background.jpg"],
     "productUrl": "https://example.com/fictional-wheels"
   },
   {
@@ -106,7 +106,7 @@
       { "label": "Use", "value": "Daily road use" },
       { "label": "Priority", "value": "Feedback and wet-weather confidence" }
     ],
-    "images": ["/images/cla-wheels.svg"]
+    "images": ["/images/cla-background.jpg"]
   },
   {
     "id": "wheels-wheel-bolts",
@@ -127,7 +127,7 @@
       { "label": "Finish", "value": "Black PVD" },
       { "label": "Fitment", "value": "Vehicle-specific set" }
     ],
-    "images": ["/images/cla-wheels.svg"]
+    "images": ["/images/cla-background.jpg"]
   },
   {
     "id": "suspension-spring",
@@ -148,7 +148,7 @@
       { "label": "Height change", "value": "Subtle road lowering" },
       { "label": "Damping", "value": "Factory damper compatible" }
     ],
-    "images": ["/images/cla-detail.svg"]
+    "images": ["/images/cla-background.jpg"]
   },
   {
     "id": "brakes-road-pads",
@@ -169,7 +169,7 @@
       { "label": "Pedal feel", "value": "Progressive" },
       { "label": "Noise", "value": "Low" }
     ],
-    "images": ["/images/cla-detail.svg"]
+    "images": ["/images/cla-background.jpg"]
   },
   {
     "id": "exterior-front-splitter",
@@ -190,7 +190,7 @@
       { "label": "Finish", "value": "Body colour" },
       { "label": "Design", "value": "Road-use lip" }
     ],
-    "images": ["/images/cla-hero.svg"]
+    "images": ["/images/cla-background.jpg"]
   },
   {
     "id": "exterior-side-skirts",
@@ -211,7 +211,7 @@
       { "label": "Finish", "value": "Gloss black" },
       { "label": "Mounting", "value": "Reversible factory points" }
     ],
-    "images": ["/images/cla-hero.svg"]
+    "images": ["/images/cla-background.jpg"]
   },
   {
     "id": "exterior-paint-protection",
@@ -232,7 +232,7 @@
       { "label": "Finish", "value": "Gloss clear" },
       { "label": "Maintenance", "value": "Standard wash routine" }
     ],
-    "images": ["/images/cla-hero.svg"]
+    "images": ["/images/cla-background.jpg"]
   },
   {
     "id": "interior-alcantara-wheel",
@@ -253,7 +253,7 @@
       { "label": "Accent", "value": "Graphite stitching" },
       { "label": "Retained", "value": "Factory controls and airbag" }
     ],
-    "images": ["/images/cla-detail.svg"]
+    "images": ["/images/cla-background.jpg"]
   },
   {
     "id": "interior-floor-mats",
@@ -274,7 +274,7 @@
       { "label": "Fit", "value": "Tailored to CLA floor" },
       { "label": "Retained", "value": "Factory fixing points" }
     ],
-    "images": ["/images/cla-detail.svg"]
+    "images": ["/images/cla-background.jpg"]
   },
   {
     "id": "interior-phone-mount",
@@ -295,6 +295,6 @@
       { "label": "Adjustment", "value": "Rotation and tilt" },
       { "label": "Removal", "value": "Clean removable interface" }
     ],
-    "images": ["/images/cla-detail.svg"]
+    "images": ["/images/cla-background.jpg"]
   }
 ]

@@ -3,7 +3,7 @@ title: "What I would change after 20,000 km"
 slug: "what-i-would-change-after-20000-km"
 pubDate: 2026-11-24
 description: "The choices I would make again, and the ones I would approach differently."
-featuredImage: "/images/cla-road.svg"
+featuredImage: "/images/cla-background.jpg"
 category: "Reflections"
 tags: ["Mileage", "Ownership"]
 relatedMods: ["high-flow-air-intake", "stage-one-ecu-calibration"]

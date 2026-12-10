@@ -3,7 +3,7 @@ title: "1 year with the CLA"
 slug: "one-year-with-the-cla"
 pubDate: 2026-07-02
 description: "A first-year reflection on living with a small turbo coupe every day."
-featuredImage: "/images/cla-hero.svg"
+featuredImage: "/images/cla-background.jpg"
 category: "Ownership"
 tags: ["Ownership", "Road use"]
 relatedMods: []
