@@ -1,0 +1,86 @@
+---
+interface Props {
+  modCount: number;
+  postCount: number;
+  latestPostTitle: string;
+  latestPostSlug: string;
+}
+
+const { modCount, postCount, latestPostTitle, latestPostSlug } = Astro.props;
+---
+
+<aside class="hub-sidebar" aria-label="Live garage context">
+  <section class="hub-widget hub-live-widget">
+    <div class="hub-widget-heading">
+      <span><i></i> Live campaign</span>
+      <b>Featured</b>
+    </div>
+    <h2>Midnight run</h2>
+    <p>Window closes in</p>
+    <div class="hub-countdown" data-hub-countdown>
+      <span><b data-countdown-hours>03</b><small>HRS</small></span>
+      <span><b data-countdown-minutes>42</b><small>MIN</small></span>
+      <span><b data-countdown-seconds>18</b><small>SEC</small></span>
+    </div>
+    <div class="hub-progress"><i></i></div>
+    <small>68% of garage target unlocked</small>
+  </section>
+
+  <section class="hub-widget">
+    <div class="hub-widget-heading">
+      <span>Active event</span>
+      <b>Live</b>
+    </div>
+    <h2>Street spec / 01</h2>
+    <div class="hub-event-row">
+      <span>Build mods</span>
+      <b>{modCount}</b>
+    </div>
+    <div class="hub-event-row">
+      <span>Garage logs</span>
+      <b>{postCount}</b>
+    </div>
+    <a href={`/journal/${latestPostSlug}/`}>Latest: {latestPostTitle} <span aria-hidden="true">→</span></a>
+  </section>
+
+  <section class="hub-widget hub-spec-widget">
+    <div class="hub-widget-heading">
+      <span>Featured spec</span>
+      <b>C118</b>
+    </div>
+    <h2>CLA AMG Line</h2>
+    <div class="hub-stat">
+      <span><b>Power</b><small>1.3L Turbo</small></span>
+      <i><em style="width:72%"></em></i>
+    </div>
+    <div class="hub-stat">
+      <span><b>Control</b><small>7-DCT</small></span>
+      <i><em style="width:86%"></em></i>
+    </div>
+    <div class="hub-stat">
+      <span><b>Drive</b><small>FWD</small></span>
+      <i><em style="width:64%"></em></i>
+    </div>
+    <a class="hub-widget-action" href="/profile/">View full spec <span aria-hidden="true">→</span></a>
+  </section>
+</aside>
+
+<script>
+  const countdown = document.querySelector('[data-hub-countdown]');
+  if (countdown) {
+    let remaining = 3 * 3600 + 42 * 60 + 18;
+    const hours = countdown.querySelector('[data-countdown-hours]');
+    const minutes = countdown.querySelector('[data-countdown-minutes]');
+    const seconds = countdown.querySelector('[data-countdown-seconds]');
+    const tick = () => {
+      remaining = remaining > 0 ? remaining - 1 : 3 * 3600 + 42 * 60 + 18;
+      const h = Math.floor(remaining / 3600);
+      const m = Math.floor((remaining % 3600) / 60);
+      const s = remaining % 60;
+      if (hours) hours.textContent = String(h).padStart(2, '0');
+      if (minutes) minutes.textContent = String(m).padStart(2, '0');
+      if (seconds) seconds.textContent = String(s).padStart(2, '0');
+    };
+    window.setInterval(tick, 1000);
+  }
+</script>

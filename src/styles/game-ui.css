@@ -280,12 +280,12 @@ h3 {
 
 .hero-visual .car-viewer {
   height: 100%;
-  min-height: inherit;
+  min-height: 0;
 }
 
 .hero-visual .viewer-stage {
   height: 100%;
-  min-height: inherit;
+  min-height: 0;
   border: 0;
   clip-path: none;
 }
@@ -1009,6 +1009,12 @@ h3 {
     font-size: 0.64rem;
   }
 
+  .site-header nav a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
   .hero {
     margin: 12px;
   }
@@ -1022,21 +1028,42 @@ h3 {
   }
 
   .hero-visual {
-    min-height: 44svh;
+    min-height: 0;
+  }
+
+  .hero-visual .car-viewer {
+    height: auto;
+  }
+
+  .hero-visual .viewer-stage {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
   }
 
   .hero-visual .viewer-controls {
-    right: 0.75rem;
-    bottom: 4.25rem;
-    left: 0.75rem;
+    position: relative;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    margin: 0.75rem;
   }
 
   .hero-visual .viewer-hint {
     display: none;
   }
 
+  .hero-visual .viewer-hud,
   .hero-visual .viewer-axis {
-    bottom: 8.25rem;
+    display: none;
+  }
+
+  .hero-reticle {
+    display: none;
+  }
+
+  .hero-visual .hero-caption {
+    display: none;
   }
 
   .hero-data {

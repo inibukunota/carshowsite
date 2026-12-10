@@ -1,0 +1,34 @@
+---
+import CarViewer from './CarViewer.astro';
+import { car } from '../lib/site';
+---
+
+<section class="hub-hero" aria-labelledby="hub-hero-title">
+  <div class="hub-hero-copy">
+    <div class="hub-kicker">
+      <span>Night command</span>
+      <b>Live · C118</b>
+    </div>
+    <p class="hub-eyebrow">Project status / Active build</p>
+    <h1 id="hub-hero-title">Project<br /><strong>CLA</strong></h1>
+    <p class="hub-hero-subtitle">C118 AMG Line · 2024</p>
+    <p class="hub-hero-spec">{car.modelYear} · 1.3T · 7-DCT · FWD</p>
+    <div class="hub-hero-actions">
+      <a class="hub-primary" href="#hub-modes">Enter garage <span aria-hidden="true">→</span></a>
+      <a class="hub-secondary" href="/journal/">Read latest log</a>
+    </div>
+  </div>
+
+  <div class="hub-stage">
+    <div class="hub-stage-label">
+      <span>Vehicle // 360</span>
+      <b>Exterior / 01</b>
+    </div>
+    <CarViewer embedded />
+    <div class="hub-stage-readout" aria-hidden="true">
+      <span>Angle <b data-viewer-angle>000°</b></span>
+      <span>Cam 01</span>
+      <span>Live</span>
+    </div>
+  </div>
+</section>

@@ -1,9 +1,10 @@
 ---
-import Header from './Header.astro';
+import HubHeader from './HubHeader.astro';
 import Footer from './Footer.astro';
 import { site } from '../lib/site';
 import '../styles/global.css';
 import '../styles/game-ui.css';
+import '../styles/arcade-hub.css';
 
 interface Props {
   title: string;
@@ -53,7 +54,7 @@ const pageTitle = title === site.title ? title : `${title} — ${site.title}`;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header />
+    <HubHeader />
     <main id="main">
       <slot />
     </main>

@@ -1,0 +1,45 @@
+---
+import { categories } from '../lib/build';
+
+interface Props {
+  counts: Record<string, number>;
+}
+
+const { counts } = Astro.props;
+const accents = ['cyan', 'gold', 'violet', 'emerald'];
+const featured = categories.slice(0, 4);
+---
+
+<section class="hub-modes" id="hub-modes" aria-labelledby="hub-modes-title">
+  <div class="hub-section-heading">
+    <div>
+      <p>Garage command / 02</p>
+      <h2 id="hub-modes-title">Select a system</h2>
+    </div>
+    <span>04 active modules</span>
+  </div>
+
+  <div class="hub-feature-grid">
+    {featured.map((category, index) => (
+      <a
+        class={`hub-feature-card accent-${accents[index]}`}
+        href={`/build/${category.slug}/`}
+        style={`--card-accent: var(--hub-${accents[index]})`}
+      >
+        <div class="hub-feature-thumb" aria-hidden="true">
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          <i></i>
+        </div>
+        <div class="hub-feature-copy">
+          <small>Module / {String(index + 1).padStart(2, '0')}</small>
+          <h3>{category.name}</h3>
+          <p>{category.description}</p>
+        </div>
+        <div class="hub-feature-status">
+          <span>{counts[category.slug] ?? 0} modifications</span>
+          <b>Explore →</b>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>

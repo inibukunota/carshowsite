@@ -1,0 +1,87 @@
+---
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`);
+---
+
+<header class="hub-topbar">
+  <a class="hub-profile" href="/profile/" aria-label="PROJECT CLA profile">
+    <span class="hub-avatar">CLA</span>
+    <span class="hub-profile-copy">
+      <strong>PROJECT CLA</strong>
+      <small>Tier 04 · Night build</small>
+      <i aria-hidden="true"><b></b></i>
+    </span>
+  </a>
+
+  <nav class="hub-quick-actions" aria-label="Quick actions">
+    <a href="/build/" aria-label="Open build garage">
+      <span aria-hidden="true">◇</span>
+      <small>Garage</small>
+      <b>3</b>
+    </a>
+    <a href="/journal/" aria-label="Open garage log">
+      <span aria-hidden="true">◫</span>
+      <small>Log</small>
+      <b>5</b>
+    </a>
+    <a href="/profile/" aria-label="Open vehicle profile">
+      <span aria-hidden="true">◎</span>
+      <small>Profile</small>
+    </a>
+  </nav>
+
+  <div class="hub-resources" aria-label="Player resources">
+    <span><small>REP</small><b>12,840</b></span>
+    <span><small>CREDS</small><b>8,420</b></span>
+    <span><small>STAGE</small><b>04/06</b></span>
+  </div>
+
+  <a class="hub-top-cta" href="/build/">Enter garage <span aria-hidden="true">→</span></a>
+  <button
+    class="hub-settings"
+    type="button"
+    aria-label="Toggle compact interface"
+    aria-pressed="false"
+    data-hub-settings
+  >
+    <span aria-hidden="true">⚙</span>
+  </button>
+</header>
+
+<aside class="hub-rail">
+  <nav aria-label="Primary navigation">
+    <a class:list={{ active: isActive('/') }} href="/" aria-current={isActive('/') ? 'page' : undefined}>
+      <span aria-hidden="true">01</span>
+      <b>Hub</b>
+    </a>
+    <a class:list={{ active: isActive('/build') }} href="/build/" aria-current={isActive('/build') ? 'page' : undefined}>
+      <span aria-hidden="true">02</span>
+      <b>Build</b>
+    </a>
+    <a class:list={{ active: isActive('/journal') }} href="/journal/" aria-current={isActive('/journal') ? 'page' : undefined}>
+      <span aria-hidden="true">03</span>
+      <b>Log</b>
+    </a>
+    <a class:list={{ active: isActive('/profile') }} href="/profile/" aria-current={isActive('/profile') ? 'page' : undefined}>
+      <span aria-hidden="true">04</span>
+      <b>Profile</b>
+    </a>
+  </nav>
+
+  <div class="hub-rail-status">
+    <small>Build status</small>
+    <strong>Active</strong>
+    <i aria-hidden="true"><b></b></i>
+    <span>Stage 04 / 06</span>
+  </div>
+</aside>
+
+<script>
+  const settings = document.querySelector('[data-hub-settings]');
+  settings?.addEventListener('click', () => {
+    const pressed = settings.getAttribute('aria-pressed') === 'true';
+    settings.setAttribute('aria-pressed', String(!pressed));
+    document.documentElement.classList.toggle('hub-compact', !pressed);
+  });
+</script>

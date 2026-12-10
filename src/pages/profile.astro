@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import { car } from '../lib/site';
+
+const stats = [
+  { label: 'Model year', value: car.modelYear },
+  { label: 'Engine', value: car.engine },
+  { label: 'Transmission', value: car.transmission },
+  { label: 'Drive', value: car.drive },
+  { label: 'Body', value: car.body },
+  { label: 'Current mileage', value: car.mileage },
+];
+---
+
+<BaseLayout
+  title="Vehicle profile"
+  description="Vehicle data and current specification for the fictional PROJECT CLA Mercedes-Benz CLA AMG Line."
+>
+  <div class="hub-page profile-page">
+    <div class="profile-hero">
+      <div class="profile-hero-copy">
+        <p>Vehicle profile / C118</p>
+        <h1>{car.name}</h1>
+        <span>2024 · 1.3L Turbo · 7-DCT · FWD</span>
+      </div>
+      <div class="profile-hero-image">
+        <img
+          src="/images/cla-hero.svg"
+          alt="Fictional graphite Mercedes-Benz CLA AMG Line"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+
+    <section class="profile-spec-panel" aria-labelledby="profile-spec-title">
+      <div class="profile-spec-heading">
+        <div>
+          <p>Current specification</p>
+          <h2 id="profile-spec-title">Vehicle data</h2>
+        </div>
+        <span>Live build / 04</span>
+      </div>
+      <dl class="profile-spec-grid">
+        {stats.map((stat) => (
+          <div>
+            <dt>{stat.label}</dt>
+            <dd>{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
+</BaseLayout>
