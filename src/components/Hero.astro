@@ -1,0 +1,43 @@
+---
+import { car } from '../lib/site';
+import CarViewer from './CarViewer.astro';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-visual" id="viewer">
+    <CarViewer embedded />
+    <div class="hero-hud" aria-hidden="true">
+      <span>VEHICLE PREVIEW</span>
+      <span>EXTERIOR / 01</span>
+      <span>ANGLE <b data-viewer-angle>000°</b></span>
+    </div>
+    <div class="hero-reticle" aria-hidden="true"><i></i><i></i></div>
+    <p class="hero-caption">Fictional prototype · Illustrative vehicle artwork</p>
+  </div>
+  <div class="hero-copy">
+    <div class="hero-screen-label" aria-hidden="true">
+      <span>Garage mode</span>
+      <span>01 / 06</span>
+    </div>
+    <p class="eyebrow">Private digital garage / 01</p>
+    <h1 id="hero-title">PROJECT // CLA</h1>
+    <p class="hero-model">C118 AMG Line</p>
+    <p class="hero-spec">{car.modelYear} · 1.3T · 7-DCT · FWD</p>
+    <div class="hero-data" aria-label="Project status">
+      <div>
+        <span>Project status</span>
+        <strong>Active build</strong>
+      </div>
+      <div>
+        <span>Build stage</span>
+        <strong>04 / 06</strong>
+      </div>
+    </div>
+    <div class="hero-build-meter" aria-label="Build completion: 4 of 6 stages">
+      <span>Build completion</span>
+      <b>04 / 06</b>
+      <i><em></em></i>
+    </div>
+    <a class="hero-scroll" href="#build">Explore the build <span aria-hidden="true">↓</span></a>
+  </div>
+</section>

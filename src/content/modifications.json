@@ -1,0 +1,300 @@
+[
+  {
+    "id": "engine-air-intake",
+    "title": "High-Flow Air Intake",
+    "slug": "high-flow-air-intake",
+    "category": "engine",
+    "brand": "Fictional Motorsport",
+    "model": "CLA Intake Study 01",
+    "installationDate": "April 2026",
+    "installationMileage": 61240,
+    "status": "Currently installed",
+    "description": "A visual and acoustic intake update intended to make the 1.3-litre turbo feel more involved.",
+    "whyInstalled": "The standard intake is remarkably quiet. I wanted a more immediate sound and a cleaner engine bay without changing the character of the car.",
+    "experience": "The difference is most noticeable in the upper half of the rev range. The intake adds a crisp induction note on full throttle while remaining unobtrusive in normal traffic.",
+    "verdict": "A subtle modification that improves the sensory experience without turning the CLA into a loud daily car.",
+    "specifications": [
+      { "label": "Filter element", "value": "Washable high-flow panel" },
+      { "label": "Inlet finish", "value": "Matte black" },
+      { "label": "Service interval", "value": "Inspect every 10,000 km" }
+    ],
+    "images": ["/images/cla-detail.svg", "/images/cla-hero.svg"],
+    "productUrl": "https://example.com/fictional-intake"
+  },
+  {
+    "id": "engine-tuning",
+    "title": "Stage One ECU Calibration",
+    "slug": "stage-one-ecu-calibration",
+    "category": "engine",
+    "brand": "Fictional Performance Lab",
+    "model": "CLA 1.3T Road Calibration",
+    "installationDate": "June 2026",
+    "installationMileage": 65980,
+    "status": "Currently installed",
+    "description": "A reversible calibration developed around everyday drivability, smooth torque delivery and the original seven-speed DCT.",
+    "whyInstalled": "The factory calibration is strong, but the low-speed response felt slightly conservative. This was a trial calibration with a clear focus on road manners.",
+    "experience": "The car responds sooner to small throttle inputs and feels more consistent when overtaking. The calibration was deliberately kept conservative for long-term daily use.",
+    "verdict": "The most useful change so far because it improves how the car behaves without changing its fundamental identity.",
+    "specifications": [
+      { "label": "Calibration type", "value": "Reversible road map" },
+      { "label": "Primary focus", "value": "Throttle response and torque delivery" },
+      { "label": "Monitoring", "value": "Data logging after each service" }
+    ],
+    "images": ["/images/cla-detail.svg", "/images/cla-hero.svg"]
+  },
+  {
+    "id": "drivetrain-shifter",
+    "title": "Billet Gear Selector",
+    "slug": "billet-gear-selector",
+    "category": "drivetrain",
+    "brand": "Fictional Atelier",
+    "model": "CLA Shift Weight 01",
+    "installationDate": "July 2026",
+    "installationMileage": 68220,
+    "status": "Currently installed",
+    "description": "A weighted selector insert that gives the DCT gear lever a more deliberate mechanical action.",
+    "whyInstalled": "The factory selector is precise but light. I wanted a small tactile improvement that would be noticed every day.",
+    "experience": "The extra weight makes gear changes feel more defined. It is a small change, but it has a disproportionate effect on the cabin experience.",
+    "verdict": "A restrained cabin modification that makes the DCT feel more intentional.",
+    "specifications": [
+      { "label": "Material", "value": "Machined aluminium" },
+      { "label": "Finish", "value": "Brushed graphite" },
+      { "label": "Installation", "value": "Reversible selector insert" }
+    ],
+    "images": ["/images/cla-detail.svg"]
+  },
+  {
+    "id": "wheels-forged",
+    "title": "19-inch Forged Wheels",
+    "slug": "19-inch-forged-wheels",
+    "category": "wheels-tyres",
+    "brand": "Fictional Wheel Works",
+    "model": "F01 Monoblock",
+    "installationDate": "August 2026",
+    "installationMileage": 72430,
+    "status": "Currently installed",
+    "description": "A lightweight 19-inch forged wheel set chosen for a cleaner stance and sharper steering response.",
+    "whyInstalled": "The factory wheels are handsome, but the car felt slightly more hesitant than it should. A lighter wheel set was the first change I wanted to evaluate.",
+    "installationNotes": "The fitment was checked on a lift before the road tyres were fitted. Wheel weights were kept to a minimum and the alignment was checked after the first 500 km.",
+    "experience": "The steering now feels more immediate around town, and the car settles faster over broken roads. The wheel design also gives the CLA a more purposeful profile.",
+    "longTermObservations": "The wheels have remained easy to clean and have not introduced unwanted vibration. The lighter setup continues to feel more precise than the original wheel package.",
+    "verdict": "The visual and dynamic change I hoped for. The fitment remains easy to live with on a daily basis.",
+    "specifications": [
+      { "label": "Diameter", "value": "19 inches" },
+      { "label": "Construction", "value": "Forged monoblock" },
+      { "label": "Finish", "value": "Satin graphite" }
+    ],
+    "images": ["/images/cla-wheels.svg", "/images/cla-hero.svg"],
+    "productUrl": "https://example.com/fictional-wheels"
+  },
+  {
+    "id": "wheels-summer-tyres",
+    "title": "Road-Oriented Summer Tyres",
+    "slug": "road-oriented-summer-tyres",
+    "category": "wheels-tyres",
+    "brand": "Fictional Tyre Co.",
+    "model": "Route 01 Summer",
+    "installationDate": "August 2026",
+    "installationMileage": 72430,
+    "status": "Currently installed",
+    "description": "A balanced summer tyre selected for dry-road feedback, wet-weather reassurance and low noise.",
+    "whyInstalled": "The wheel change needed a tyre that could support the new setup without making the car noisy or overly firm.",
+    "experience": "The tyres feel progressive at the limit and remain quiet on motorway journeys. They have been particularly good in mixed summer weather.",
+    "verdict": "A sensible, understated tyre choice that lets the car feel composed rather than overly sharp.",
+    "specifications": [
+      { "label": "Compound", "value": "Road-focused summer" },
+      { "label": "Use", "value": "Daily road use" },
+      { "label": "Priority", "value": "Feedback and wet-weather confidence" }
+    ],
+    "images": ["/images/cla-wheels.svg"]
+  },
+  {
+    "id": "wheels-wheel-bolts",
+    "title": "Black Titanium Wheel Bolts",
+    "slug": "black-titanium-wheel-bolts",
+    "category": "wheels-tyres",
+    "brand": "Fictional Fasteners",
+    "model": "T-Series 01",
+    "installationDate": "September 2026",
+    "installationMileage": 73910,
+    "status": "Currently installed",
+    "description": "A small finishing detail intended to visually quiet the wheel hub and reduce unnecessary visual noise.",
+    "whyInstalled": "The wheels were complete, but the bright factory bolts pulled attention away from the satin finish.",
+    "experience": "The change is subtle and mostly visual. The bolts have remained secure and easy to inspect during routine wheel changes.",
+    "verdict": "A finishing detail rather than a performance modification, but one that completes the wheel package.",
+    "specifications": [
+      { "label": "Material", "value": "Titanium" },
+      { "label": "Finish", "value": "Black PVD" },
+      { "label": "Fitment", "value": "Vehicle-specific set" }
+    ],
+    "images": ["/images/cla-wheels.svg"]
+  },
+  {
+    "id": "suspension-spring",
+    "title": "Progressive Road Springs",
+    "slug": "progressive-road-springs",
+    "category": "suspension-brakes",
+    "brand": "Fictional Dynamics",
+    "model": "CLA Road Spring Kit",
+    "installationDate": "October 2026",
+    "installationMileage": 76540,
+    "status": "Currently installed",
+    "description": "A modest spring change designed to reduce body movement while keeping everyday ride comfort.",
+    "whyInstalled": "The CLA had plenty of grip but felt a little soft in fast direction changes. A mild spring change was preferable to a full coilover setup.",
+    "experience": "The car sits flatter during quick transitions and feels more settled over crests. Ride quality has remained comfortable on longer journeys.",
+    "verdict": "A useful balance between sharper handling and a realistic daily-driving ride.",
+    "specifications": [
+      { "label": "Spring type", "value": "Progressive road rate" },
+      { "label": "Height change", "value": "Subtle road lowering" },
+      { "label": "Damping", "value": "Factory damper compatible" }
+    ],
+    "images": ["/images/cla-detail.svg"]
+  },
+  {
+    "id": "brakes-road-pads",
+    "title": "Road Brake Pad Set",
+    "slug": "road-brake-pad-set",
+    "category": "suspension-brakes",
+    "brand": "Fictional Friction",
+    "model": "Road+ Pad 01",
+    "installationDate": "November 2026",
+    "installationMileage": 79780,
+    "status": "Currently installed",
+    "description": "A road-biased pad with consistent pedal feel and a lower dust output than the previous setup.",
+    "whyInstalled": "I wanted better consistency for spirited road use without introducing the noise or cold-weather behaviour of a track pad.",
+    "experience": "The pedal is predictable from the first application. Dust has been easier to manage, and the pads have remained quiet through changing weather.",
+    "verdict": "A practical upgrade that improves confidence while keeping the car pleasant to live with.",
+    "specifications": [
+      { "label": "Application", "value": "Fast-road daily use" },
+      { "label": "Pedal feel", "value": "Progressive" },
+      { "label": "Noise", "value": "Low" }
+    ],
+    "images": ["/images/cla-detail.svg"]
+  },
+  {
+    "id": "exterior-front-splitter",
+    "title": "Front Lip Spoiler",
+    "slug": "front-lip-spoiler",
+    "category": "exterior",
+    "brand": "Fictional Aero",
+    "model": "CLA Road Lip",
+    "installationDate": "December 2026",
+    "installationMileage": 81340,
+    "status": "Currently installed",
+    "description": "A simple front lip that adds a stronger lower line without changing the car's road-going character.",
+    "whyInstalled": "The CLA's front bumper felt slightly plain from a low angle. This lip was chosen to add structure rather than aggression.",
+    "experience": "The front of the car looks more planted and the design has proven durable through everyday parking and road use.",
+    "verdict": "A small visual change that works because it respects the original proportions.",
+    "specifications": [
+      { "label": "Material", "value": "Painted composite" },
+      { "label": "Finish", "value": "Body colour" },
+      { "label": "Design", "value": "Road-use lip" }
+    ],
+    "images": ["/images/cla-hero.svg"]
+  },
+  {
+    "id": "exterior-side-skirts",
+    "title": "Gloss Black Side Skirts",
+    "slug": "gloss-black-side-skirts",
+    "category": "exterior",
+    "brand": "Fictional Aero",
+    "model": "CLA Side Line",
+    "installationDate": "January 2027",
+    "installationMileage": 83320,
+    "status": "Currently installed",
+    "description": "A dark lower-side accent that visually ties the wheel arches and front lip together.",
+    "whyInstalled": "The side profile needed a clear horizontal line. Gloss black was chosen to keep the change quiet and easy to maintain.",
+    "experience": "The car looks longer and lower from the side. The finish has stayed easy to clean and has not dominated the overall design.",
+    "verdict": "Best appreciated in profile, where the change helps the CLA feel more resolved.",
+    "specifications": [
+      { "label": "Material", "value": "Painted composite" },
+      { "label": "Finish", "value": "Gloss black" },
+      { "label": "Mounting", "value": "Reversible factory points" }
+    ],
+    "images": ["/images/cla-hero.svg"]
+  },
+  {
+    "id": "exterior-paint-protection",
+    "title": "Paint Protection Film",
+    "slug": "paint-protection-film",
+    "category": "exterior",
+    "brand": "Fictional Surface Lab",
+    "model": "Road Film 01",
+    "installationDate": "February 2027",
+    "installationMileage": 84700,
+    "status": "Currently installed",
+    "description": "A clear film package protecting the front bumper, bonnet, lights and high-impact areas.",
+    "whyInstalled": "The car is used year-round and the front-facing surfaces need protection from everyday road debris.",
+    "experience": "The film is nearly invisible after installation and has made cleaning easier. It has also removed the anxiety from tight parking spaces.",
+    "verdict": "An ownership modification rather than a styling change, but one of the most useful decisions so far.",
+    "specifications": [
+      { "label": "Coverage", "value": "Front bumper, bonnet and lights" },
+      { "label": "Finish", "value": "Gloss clear" },
+      { "label": "Maintenance", "value": "Standard wash routine" }
+    ],
+    "images": ["/images/cla-hero.svg"]
+  },
+  {
+    "id": "interior-alcantara-wheel",
+    "title": "Alcantara Steering Wheel",
+    "slug": "alcantara-steering-wheel",
+    "category": "interior",
+    "brand": "Fictional Cabin Works",
+    "model": "CLA Grip 01",
+    "installationDate": "March 2027",
+    "installationMileage": 85810,
+    "status": "Currently installed",
+    "description": "A steering wheel retrim with a more tactile grip and a restrained graphite finish.",
+    "whyInstalled": "The standard wheel is comfortable but slippery in warm weather. I wanted a daily-use material that was tactile without feeling overly racing-oriented.",
+    "experience": "The wheel feels more secure on long drives and is easier to clean than expected. The finish has remained consistent through regular use.",
+    "verdict": "A strong interior change because it improves something used every minute of every journey.",
+    "specifications": [
+      { "label": "Material", "value": "Alcantara-style microsuede" },
+      { "label": "Accent", "value": "Graphite stitching" },
+      { "label": "Retained", "value": "Factory controls and airbag" }
+    ],
+    "images": ["/images/cla-detail.svg"]
+  },
+  {
+    "id": "interior-floor-mats",
+    "title": "Tailored All-Weather Mats",
+    "slug": "tailored-all-weather-mats",
+    "category": "interior",
+    "brand": "Fictional Cabin Works",
+    "model": "CLA All Road Mat Set",
+    "installationDate": "March 2027",
+    "installationMileage": 85840,
+    "status": "Currently installed",
+    "description": "A tailored mat set made for daily use in wet weather and for protecting the original carpet.",
+    "whyInstalled": "The car is used throughout the year, and the standard mats did not provide enough protection during wet commutes.",
+    "experience": "The mats are easy to remove and clean. The raised edge has kept grit and water away from the carpet.",
+    "verdict": "Not a glamorous modification, but one of the most practical ownership upgrades.",
+    "specifications": [
+      { "label": "Material", "value": "Flexible all-weather rubber" },
+      { "label": "Fit", "value": "Tailored to CLA floor" },
+      { "label": "Retained", "value": "Factory fixing points" }
+    ],
+    "images": ["/images/cla-detail.svg"]
+  },
+  {
+    "id": "interior-phone-mount",
+    "title": "Minimal Phone Mount",
+    "slug": "minimal-phone-mount",
+    "category": "interior",
+    "brand": "Fictional Cabin Works",
+    "model": "CLA Dash Mount 01",
+    "installationDate": "April 2027",
+    "installationMileage": 86200,
+    "status": "Currently installed",
+    "description": "A small dash-mounted phone cradle designed to remain visually quiet and avoid blocking the ventilation.",
+    "whyInstalled": "I wanted a reliable mount for navigation that could be removed cleanly when the car is parked.",
+    "experience": "The mount holds the phone securely and does not interfere with the dashboard controls. It has been easy to remove for cleaning.",
+    "verdict": "A simple accessory that solves a real ownership problem without changing the cabin's character.",
+    "specifications": [
+      { "label": "Mounting", "value": "Low-profile dash mount" },
+      { "label": "Adjustment", "value": "Rotation and tilt" },
+      { "label": "Removal", "value": "Clean removable interface" }
+    ],
+    "images": ["/images/cla-detail.svg"]
+  }
+]

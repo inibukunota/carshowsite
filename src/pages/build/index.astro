@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../components/BaseLayout.astro';
+import BuildCard from '../../components/BuildCard.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { categories } from '../../lib/build';
+
+const modifications = await getCollection('modifications');
+---
+
+<BaseLayout
+  title="The build"
+  description="Explore the modifications on PROJECT CLA, grouped by engine, drivetrain, wheels, suspension, exterior and interior."
+>
+  <div class="page-shell">
+    <Breadcrumbs items={[{ label: 'Build' }]} />
+    <header class="page-intro reveal">
+      <p class="eyebrow">The build / 02</p>
+      <h1>One car.<br />Six systems.</h1>
+      <p>Every change is documented as an ownership decision, not a product listing.</p>
+    </header>
+    <section class="build-grid reveal" aria-label="Build categories">
+      {categories.map((category, index) => (
+        <BuildCard
+          slug={category.slug}
+          name={category.name}
+          count={modifications.filter((entry) => entry.data.category === category.slug).length}
+          description={category.description}
+          index={index}
+        />
+      ))}
+    </section>
+  </div>
+</BaseLayout>

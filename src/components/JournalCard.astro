@@ -1,0 +1,46 @@
+---
+interface Props {
+  title: string;
+  slug: string;
+  description: string;
+  pubDate: Date;
+  featuredImage: string;
+  category: string;
+  compact?: boolean;
+  logIndex?: number;
+}
+const {
+  title,
+  slug,
+  description,
+  pubDate,
+  featuredImage,
+  category,
+  compact = false,
+  logIndex = 1,
+} = Astro.props;
+const logDate = pubDate
+  .toLocaleDateString('en-GB', {
+    day: '2-digit',
+    month: '2-digit',
+    year: '2-digit',
+    timeZone: 'UTC',
+  })
+  .replace(/\//g, '.');
+---
+
+<article class:list={['journal-card', { compact }, 'reveal']}>
+  <a class="journal-image" href={`/journal/${slug}/`} aria-label={`Read ${title}`}>
+    <img src={featuredImage} alt="" width="1200" height="760" loading="lazy" />
+  </a>
+  <div class="journal-card-copy">
+    <div class="journal-meta">
+      <span class="log-number">Log // {String(logIndex).padStart(3, '0')}</span>
+      <span class="journal-category">{category}</span>
+      <time datetime={pubDate.toISOString()}>{logDate}</time>
+    </div>
+    <h3><a href={`/journal/${slug}/`}>{title}</a></h3>
+    <p>{description}</p>
+    <a class="text-link" href={`/journal/${slug}/`}>Read log <span aria-hidden="true">→</span></a>
+  </div>
+</article>

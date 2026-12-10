@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">PROJECT CLA fictional vehicle artwork</title>
+  <desc id="desc">Graphite coupe shown from a front three-quarter angle in a minimal studio.</desc>
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3d3f40"/>
+      <stop offset=".48" stop-color="#191a1b"/>
+      <stop offset="1" stop-color="#090a0b"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c4d0d4"/>
+      <stop offset="1" stop-color="#455158"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#dedbd5"/>
+  <path d="M0 650L1600 555V900H0Z" fill="#cbc7c0"/>
+  <ellipse cx="822" cy="694" rx="555" ry="58" fill="#9a9791" opacity=".38"/>
+  <g transform="translate(120 45)">
+    <path d="M250 566C258 494 310 428 402 392L600 315C652 294 718 286 780 292L995 318C1077 326 1142 356 1194 408L1288 501C1318 532 1330 574 1316 612L1281 690H243L218 640Z" fill="url(#body)"/>
+    <path d="M442 398L611 337C669 317 725 309 779 314L955 333C1002 339 1044 353 1081 377L1148 427L432 454Z" fill="url(#glass)"/>
+    <path d="M780 316L778 438" stroke="#0d0e0f" stroke-width="18"/>
+    <path d="M441 401L420 446" stroke="#0d0e0f" stroke-width="10"/>
+    <path d="M256 551C419 522 864 506 1241 515" fill="none" stroke="#5b5d5e" stroke-width="5"/>
+    <path d="M251 605L1170 594" fill="none" stroke="#7a7c7d" stroke-width="3"/>
+    <path d="M1115 431L1272 504L1301 547L1188 542Z" fill="#343637"/>
+    <path d="M262 539L360 502L402 531L277 574Z" fill="#c8d9de"/>
+    <path d="M1172 446L1271 514L1186 521L1136 470Z" fill="#eef5f1"/>
+    <path d="M1235 604L1322 582L1289 670L1218 685Z" fill="#050606"/>
+    <g>
+      <circle cx="433" cy="672" r="132" fill="#090a0b"/>
+      <circle cx="433" cy="672" r="91" fill="#222425"/>
+      <circle cx="433" cy="672" r="56" fill="#5e6061"/>
+      <circle cx="433" cy="672" r="17" fill="#101112"/>
+      <path d="M433 586V758M347 672H519M372 611L494 733M494 611L372 733" stroke="#111214" stroke-width="13"/>
+    </g>
+    <g>
+      <circle cx="1094" cy="672" r="132" fill="#090a0b"/>
+      <circle cx="1094" cy="672" r="91" fill="#222425"/>
+      <circle cx="1094" cy="672" r="56" fill="#5e6061"/>
+      <circle cx="1094" cy="672" r="17" fill="#101112"/>
+      <path d="M1094 586V758M1008 672H1180M1033 611L1155 733M1155 611L1033 733" stroke="#111214" stroke-width="13"/>
+    </g>
+    <path d="M815 485H896" stroke="#d5ff32" stroke-width="7"/>
+  </g>
+</svg>

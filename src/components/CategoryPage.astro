@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { getCategory } from '../lib/build';
+
+interface Props {
+  categorySlug: string;
+}
+const { categorySlug } = Astro.props;
+const category = getCategory(categorySlug);
+if (!category) throw new Error(`Unknown category: ${categorySlug}`);
+const modifications = (await getCollection('modifications'))
+  .filter((entry) => entry.data.category === categorySlug)
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+---
+
+<BaseLayout
+  title={`${category.name} modifications`}
+  description={`First-hand notes and specifications for the ${category.name.toLowerCase()} changes on PROJECT CLA.`}
+>
+  <div class="page-shell">
+    <Breadcrumbs items={[{ label: 'Build', href: '/build/' }, { label: category.name }]} />
+    <header class="page-intro category-intro reveal">
+      <p class="eyebrow">Build category / {categorySlug}</p>
+      <h1>{category.name}</h1>
+      <p>{category.description}</p>
+    </header>
+
+    <section class="mod-list reveal" aria-label={`${category.name} modifications`}>
+      {modifications.map((entry) => (
+        <a class="mod-row" href={`/build/${entry.data.slug}/`}>
+          <div>
+            <p class="eyebrow">{entry.data.brand} / {entry.data.model}</p>
+            <h2>{entry.data.title}</h2>
+            <p>{entry.data.description}</p>
+          </div>
+          <span class="text-link">Read the experience <span aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </section>
+  </div>
+</BaseLayout>

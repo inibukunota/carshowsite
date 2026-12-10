@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">PROJECT CLA detail artwork</title>
+  <desc id="desc">Close-up of a graphite coupe front wing and wheel.</desc>
+  <rect width="1600" height="900" fill="#cfcbc4"/>
+  <path d="M0 610L1600 448V900H0Z" fill="#b5b1aa"/>
+  <g transform="translate(-170 110) scale(1.16)">
+    <ellipse cx="885" cy="690" rx="680" ry="68" fill="#77736d" opacity=".35"/>
+    <path d="M244 520C317 425 456 379 655 343L1010 285C1118 271 1235 299 1296 359L1418 473C1455 507 1475 552 1464 600L1432 681H220L180 618Z" fill="#17191a"/>
+    <path d="M684 350L1005 305C1087 297 1183 320 1243 372L1327 447L655 438Z" fill="#55636a"/>
+    <path d="M1008 305L1005 437" stroke="#111" stroke-width="16"/>
+    <path d="M260 558L1308 515" stroke="#777" stroke-width="5"/>
+    <circle cx="510" cy="666" r="164" fill="#090a0b"/>
+    <circle cx="510" cy="666" r="113" fill="#333536"/>
+    <circle cx="510" cy="666" r="67" fill="#77797a"/>
+    <circle cx="510" cy="666" r="19" fill="#111"/>
+    <path d="M510 555V777M399 666H621M431 587L589 745M589 587L431 745" stroke="#161718" stroke-width="16"/>
+    <path d="M1170 410L1400 482L1425 535L1315 531Z" fill="#e7f1f0"/>
+  </g>
+</svg>

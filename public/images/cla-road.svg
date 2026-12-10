@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">PROJECT CLA road artwork</title>
+  <desc id="desc">A graphite coupe travelling along a quiet road through a muted landscape.</desc>
+  <rect width="1600" height="900" fill="#d8dad7"/>
+  <path d="M0 360C285 295 560 382 825 305C1070 235 1320 267 1600 210V570H0Z" fill="#bfc4bd"/>
+  <path d="M0 460C250 416 470 466 725 410C995 350 1240 414 1600 334V630H0Z" fill="#9ea79c"/>
+  <path d="M0 540L1600 492V900H0Z" fill="#8d8d87"/>
+  <path d="M466 900L889 510H1112L1450 900Z" fill="#bcb9b2"/>
+  <path d="M766 900L950 510" stroke="#dfe0d9" stroke-width="9"/>
+  <g transform="translate(485 430) scale(.72)">
+    <ellipse cx="670" cy="515" rx="470" ry="50" fill="#636260" opacity=".35"/>
+    <path d="M150 420C178 340 268 304 416 272L613 236C691 224 778 234 838 272L974 360C1014 390 1046 432 1034 482L1006 560H128L100 493Z" fill="#202223"/>
+    <path d="M426 276L613 244C688 232 761 241 813 272L919 359L402 369Z" fill="#58666d"/>
+    <path d="M630 245L628 365" stroke="#111" stroke-width="14"/>
+    <circle cx="338" cy="540" r="112" fill="#090a0b"/>
+    <circle cx="338" cy="540" r="73" fill="#5a5c5d"/>
+    <circle cx="338" cy="540" r="22" fill="#111"/>
+    <circle cx="862" cy="540" r="112" fill="#090a0b"/>
+    <circle cx="862" cy="540" r="73" fill="#5a5c5d"/>
+    <circle cx="862" cy="540" r="22" fill="#111"/>
+  </g>
+</svg>

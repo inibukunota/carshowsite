@@ -1,0 +1,27 @@
+---
+interface Props {
+  slug: string;
+  name: string;
+  count: number;
+  description: string;
+  index: number;
+}
+const { slug, name, count, description, index } = Astro.props;
+---
+
+<a class="build-card reveal" href={`/build/${slug}/`}>
+  <div class="card-topline" aria-hidden="true">
+    <span>Garage slot</span>
+    <span>Ready</span>
+  </div>
+  <span class="card-index">{String(index + 1).padStart(2, '0')}</span>
+  <div>
+    <p class="eyebrow">{count} {count === 1 ? 'modification' : 'modifications'}</p>
+    <h3>{name}</h3>
+    <p>{description}</p>
+  </div>
+  <div class="card-footer">
+    <span class="card-signal" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="text-link">Select category <span aria-hidden="true">→</span></span>
+  </div>
+</a>

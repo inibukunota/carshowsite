@@ -1,0 +1,116 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../components/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import JournalCard from '../../components/JournalCard.astro';
+import { formatLogDate } from '../../lib/build';
+import { site } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('journal');
+  return posts.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const data = entry.data;
+const allPosts = await getCollection('journal');
+const sortedPosts = allPosts.sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+);
+const logIndex = sortedPosts.findIndex((post) => post.data.slug === data.slug) + 1;
+const relatedMods = (await getCollection('modifications')).filter((mod) =>
+  data.relatedMods.includes(mod.data.slug),
+);
+const relatedPosts = sortedPosts
+  .filter((post) => post.data.slug !== data.slug)
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 2);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: data.title,
+  description: data.description,
+  image: new URL(data.featuredImage, site.url).toString(),
+  datePublished: data.pubDate.toISOString(),
+  author: { '@type': 'Person', name: 'PROJECT CLA owner' },
+  publisher: { '@type': 'Organization', name: site.title },
+};
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  image={data.featuredImage}
+  type="article"
+  publishedTime={data.pubDate.toISOString()}
+  schema={schema}
+>
+  <article class="page-shell article-page">
+    <Breadcrumbs
+      items={[{ label: 'Journal', href: '/journal/' }, { label: data.title }]}
+    />
+    <header class="article-header reveal">
+      <p class="eyebrow">Garage log // {String(logIndex).padStart(3, '0')} · {data.category}</p>
+      <h1>{data.title}</h1>
+      <p class="article-deck">{data.description}</p>
+      <time datetime={data.pubDate.toISOString()}>{formatLogDate(data.pubDate)}</time>
+    </header>
+    <figure class="article-feature reveal">
+      <img
+        src={data.featuredImage}
+        alt={`Featured image for ${data.title}`}
+        width="1600"
+        height="900"
+        fetchpriority="high"
+      />
+    </figure>
+    <div class="article-layout reveal">
+      <div class="article-body">
+        <Content />
+      </div>
+      <aside class="article-aside">
+        {relatedMods.length > 0 && (
+          <div>
+            <p class="eyebrow">Related modifications</p>
+            {relatedMods.map((mod) => (
+              <a href={`/build/${mod.data.slug}/`}>
+                <span>{mod.data.title}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            ))}
+          </div>
+        )}
+        <div>
+          <p class="eyebrow">Filed under</p>
+          <p>{data.tags.join(' · ')}</p>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  <section class="section-shell related-journal reveal" aria-labelledby="related-journal-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Keep reading</p>
+        <h2 id="related-journal-title">More from the journal</h2>
+      </div>
+    </div>
+    <div class="journal-grid">
+      {relatedPosts.map((post, index) => (
+        <JournalCard
+          title={post.data.title}
+          slug={post.data.slug}
+          description={post.data.description}
+          pubDate={post.data.pubDate}
+          featuredImage={post.data.featuredImage}
+          category={post.data.category}
+          logIndex={sortedPosts.length - index}
+        />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

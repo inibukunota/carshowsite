@@ -1,0 +1,214 @@
+---
+interface Props {
+  embedded?: boolean;
+}
+
+const { embedded = false } = Astro.props;
+const frames = Array.from({ length: 16 }, (_, index) =>
+  `/images/360/frame-${String(index + 1).padStart(2, '0')}.png`,
+);
+---
+
+{embedded ? (
+  <div class="car-viewer hero-car-viewer" data-car-viewer data-frame-count={frames.length}>
+    <div
+      class="viewer-stage"
+      tabindex="0"
+      role="group"
+      aria-label="360 degree car viewer. Drag or use left and right arrow keys to rotate."
+    >
+      <img
+        class="viewer-image"
+        src={frames[0]}
+        alt="Fictional Mercedes-Benz CLA in a 360-degree placeholder sequence"
+        width="1600"
+        height="900"
+        draggable="false"
+        fetchpriority={embedded ? 'high' : 'auto'}
+        data-viewer-image
+      />
+      <div class="viewer-hud" aria-hidden="true">
+        <span>MODEL // C118</span>
+        <span>VIEW // EXTERIOR</span>
+        <span>FRAME <b data-viewer-frame>01 / 16</b></span>
+      </div>
+      <div class="viewer-axis" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </div>
+      <div class="viewer-hint" aria-hidden="true">
+        <span>←</span>
+        <span>Drag to rotate</span>
+        <span>→</span>
+      </div>
+    </div>
+    <div class="viewer-controls">
+      <button type="button" data-viewer-prev aria-label="Rotate car left">←</button>
+      <div class="viewer-progress" aria-hidden="true">
+        <span data-viewer-progress></span>
+      </div>
+      <button type="button" data-viewer-next aria-label="Rotate car right">→</button>
+    </div>
+    <noscript>
+      <p class="noscript-note">The static front view remains available without JavaScript.</p>
+    </noscript>
+  </div>
+) : (
+  <section class="viewer-section reveal" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-topline">
+      <p>Vehicle // 360</p>
+      <div class="viewer-meta" aria-hidden="true">
+        <span>Angle <b data-viewer-angle>000°</b></span>
+        <span>Cam 01</span>
+        <span>Exterior</span>
+      </div>
+    </div>
+    <div class="viewer-title-row">
+      <h2 id="viewer-title" class="viewer-instruction">Drag to rotate</h2>
+      <span class="viewer-mode">Inspection mode / live</span>
+    </div>
+
+    <div class="car-viewer" data-car-viewer data-frame-count={frames.length}>
+      <div
+        class="viewer-stage"
+        tabindex="0"
+        role="group"
+        aria-label="360 degree car viewer. Drag or use left and right arrow keys to rotate."
+      >
+        <img
+          class="viewer-image"
+          src={frames[0]}
+          alt="Fictional Mercedes-Benz CLA in a 360-degree placeholder sequence"
+          width="1600"
+          height="900"
+          draggable="false"
+          fetchpriority="auto"
+          data-viewer-image
+        />
+        <div class="viewer-hud" aria-hidden="true">
+          <span>MODEL // C118</span>
+          <span>VIEW // EXTERIOR</span>
+          <span>FRAME <b data-viewer-frame>01 / 16</b></span>
+        </div>
+        <div class="viewer-axis" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </div>
+        <div class="viewer-hint" aria-hidden="true">
+          <span>←</span>
+          <span>Drag to rotate</span>
+          <span>→</span>
+        </div>
+      </div>
+      <div class="viewer-controls">
+        <button type="button" data-viewer-prev aria-label="Rotate car left">←</button>
+        <div class="viewer-progress" aria-hidden="true">
+          <span data-viewer-progress></span>
+        </div>
+        <button type="button" data-viewer-next aria-label="Rotate car right">→</button>
+      </div>
+      <noscript>
+        <p class="noscript-note">The static front view remains available without JavaScript.</p>
+      </noscript>
+    </div>
+  </section>
+)}
+
+<script type="application/json" data-viewer-frames set:html={JSON.stringify(frames)}></script>
+
+<script>
+  const viewers = document.querySelectorAll('[data-car-viewer]');
+
+  viewers.forEach((viewer) => {
+    const stage = viewer.querySelector('.viewer-stage');
+    const image = viewer.querySelector('[data-viewer-image]');
+    const progress = viewer.querySelector('[data-viewer-progress]');
+    const angle = viewer.parentElement?.querySelector('[data-viewer-angle]');
+    const frameReadout = viewer.querySelector('[data-viewer-frame]');
+    const prev = viewer.querySelector('[data-viewer-prev]');
+    const next = viewer.querySelector('[data-viewer-next]');
+    const framesElement = viewer.parentElement?.querySelector('[data-viewer-frames]');
+    if (
+      !stage ||
+      !image ||
+      !progress ||
+      !prev ||
+      !next ||
+      !framesElement ||
+      !angle ||
+      !frameReadout
+    )
+      return;
+
+    let frames: string[] = [];
+    try {
+      frames = JSON.parse(framesElement.textContent ?? '[]');
+    } catch {
+      frames = [];
+    }
+    if (!frames.length) return;
+
+    let current = 0;
+    let pointerStart = 0;
+    let pointerFrame = 0;
+    let dragging = false;
+
+    const showFrame = (index: number) => {
+      current = (index + frames.length) % frames.length;
+      image.setAttribute('src', frames[current]);
+      progress.style.width = `${((current + 1) / frames.length) * 100}%`;
+      const degrees = Math.round((current * 360) / frames.length);
+      angle.textContent = `${String(degrees).padStart(3, '0')}°`;
+      frameReadout.textContent = `${String(current + 1).padStart(2, '0')} / ${String(frames.length).padStart(2, '0')}`;
+      stage.setAttribute(
+        'aria-label',
+        `360 degree car viewer. Frame ${current + 1} of ${frames.length}.`,
+      );
+    };
+
+    const moveBy = (amount: number) => showFrame(current + amount);
+
+    prev.addEventListener('click', () => moveBy(-1));
+    next.addEventListener('click', () => moveBy(1));
+
+    stage.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        moveBy(-1);
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        moveBy(1);
+      }
+    });
+
+    stage.addEventListener('pointerdown', (event) => {
+      dragging = true;
+      pointerStart = event.clientX;
+      pointerFrame = current;
+      stage.setPointerCapture(event.pointerId);
+      stage.classList.add('is-dragging');
+    });
+
+    stage.addEventListener('pointermove', (event) => {
+      if (!dragging) return;
+      const distance = event.clientX - pointerStart;
+      const frameDelta = Math.round(distance / 28);
+      showFrame(pointerFrame - frameDelta);
+    });
+
+    const endDrag = (event: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      stage.classList.remove('is-dragging');
+      if (stage.hasPointerCapture(event.pointerId)) stage.releasePointerCapture(event.pointerId);
+    };
+
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+
+    frames.forEach((frame) => {
+      const preload = new Image();
+      preload.src = frame;
+    });
+    showFrame(0);
+  });
+</script>
