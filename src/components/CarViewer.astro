@@ -5,7 +5,7 @@ interface Props {
 
 const { embedded = false } = Astro.props;
 const frames = Array.from({ length: 16 }, (_, index) =>
-  `/images/360/frame-${String(index + 1).padStart(2, '0')}.png`,
+  `/images/360/frame-${String(index + 1).padStart(2, '0')}.webp`,
 );
 ---
 
@@ -150,10 +150,17 @@ const frames = Array.from({ length: 16 }, (_, index) =>
     let pointerStart = 0;
     let pointerFrame = 0;
     let dragging = false;
+    let pendingFrame = 0;
+    let animationFrame = 0;
+
+    const normalizeFrame = (index: number) =>
+      ((index % frames.length) + frames.length) % frames.length;
 
     const showFrame = (index: number) => {
-      current = (index + frames.length) % frames.length;
-      image.setAttribute('src', frames[current]);
+      current = normalizeFrame(index);
+      if (image.getAttribute('src') !== frames[current]) {
+        image.setAttribute('src', frames[current]);
+      }
       progress.style.width = `${((current + 1) / frames.length) * 100}%`;
       const degrees = Math.round((current * 360) / frames.length);
       angle.textContent = `${String(degrees).padStart(3, '0')}°`;
@@ -162,6 +169,15 @@ const frames = Array.from({ length: 16 }, (_, index) =>
         'aria-label',
         `360 degree car viewer. Frame ${current + 1} of ${frames.length}.`,
       );
+    };
+
+    const queueFrame = (index: number) => {
+      pendingFrame = index;
+      if (animationFrame) return;
+      animationFrame = window.requestAnimationFrame(() => {
+        animationFrame = 0;
+        showFrame(pendingFrame);
+      });
     };
 
     const moveBy = (amount: number) => showFrame(current + amount);
@@ -192,7 +208,7 @@ const frames = Array.from({ length: 16 }, (_, index) =>
       if (!dragging) return;
       const distance = event.clientX - pointerStart;
       const frameDelta = Math.round(distance / 28);
-      showFrame(pointerFrame - frameDelta);
+      queueFrame(pointerFrame - frameDelta);
     });
 
     const endDrag = (event: PointerEvent) => {
@@ -207,7 +223,9 @@ const frames = Array.from({ length: 16 }, (_, index) =>
 
     frames.forEach((frame) => {
       const preload = new Image();
+      preload.decoding = 'async';
       preload.src = frame;
+      void preload.decode?.().catch(() => undefined);
     });
     showFrame(0);
   });
