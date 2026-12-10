@@ -14,6 +14,35 @@
   --hub-red: #ef4444;
   --hub-topbar: 68px;
   --hub-rail: 84px;
+  --hub-page-pad: 1.5rem;
+  --hub-panel-pad: clamp(1.5rem, 4vw, 3.5rem);
+  --hub-mobile-pad: 0.75rem;
+  --hub-mobile-panel-pad: 1.25rem;
+}
+
+.page-intro,
+.category-intro,
+.article-header,
+.mod-header,
+.mod-layout,
+.article-layout,
+.related-section {
+  padding: 1rem;
+}
+
+.page-intro h1,
+.category-intro h1,
+.article-header h1,
+.mod-header h1 {
+  font-size: clamp(2.5rem, 14vw, 3.75rem);
+}
+
+.journal-meta {
+  grid-template-columns: 1fr;
+}
+
+.journal-meta time {
+  grid-column: 1;
 }
 
 html {
@@ -344,7 +373,7 @@ body::before {
 .hub-page {
   width: min(100%, 1560px);
   margin-inline: auto;
-  padding: 1.5rem;
+  padding: var(--hub-page-pad);
 }
 
 .hub-page-grid {
@@ -970,7 +999,7 @@ body::before {
 .section-shell {
   max-width: 1320px;
   margin-inline: auto;
-  padding: 1.5rem;
+  padding: var(--hub-page-pad);
 }
 
 .page-intro,
@@ -988,7 +1017,7 @@ body::before {
 .article-header {
   max-width: none;
   margin-bottom: 1rem;
-  padding: clamp(1.5rem, 4vw, 3.5rem);
+  padding: var(--hub-panel-pad);
 }
 
 .page-intro h1,
@@ -1153,7 +1182,7 @@ body::before {
   gap: clamp(2rem, 6vw, 5rem);
   align-items: end;
   margin-bottom: 1rem;
-  padding: clamp(1.5rem, 4vw, 3.5rem);
+  padding: var(--hub-panel-pad);
 }
 
 .mod-facts,
@@ -1196,7 +1225,7 @@ body::before {
 .mod-layout,
 .article-layout {
   margin-bottom: 1rem;
-  padding: clamp(1.5rem, 4vw, 3.5rem);
+  padding: var(--hub-panel-pad);
   border: 1px solid var(--hub-line);
   background: var(--hub-panel);
   backdrop-filter: blur(12px);
@@ -1233,7 +1262,7 @@ body::before {
 }
 
 .related-section {
-  padding: clamp(1.5rem, 4vw, 3.5rem);
+  padding: var(--hub-panel-pad);
   border: 1px solid var(--hub-line);
   background: var(--hub-panel);
   backdrop-filter: blur(12px);
@@ -1262,6 +1291,18 @@ body::before {
   gap: 0.75rem;
 }
 
+.journal-card,
+.journal-card-copy,
+.journal-card h3,
+.journal-card p,
+.article-header h1,
+.page-intro h1,
+.category-intro h1,
+.mod-header h1 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .journal-grid-full {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -1288,6 +1329,7 @@ body::before {
   border: 1px solid var(--hub-line);
   border-radius: 0;
   clip-path: none;
+  aspect-ratio: 16 / 9;
 }
 
 .journal-meta,
@@ -1388,7 +1430,7 @@ body::before {
 
 .profile-spec-panel {
   margin-top: 1rem;
-  padding: clamp(1.5rem, 4vw, 3.5rem);
+  padding: var(--hub-panel-pad);
   border: 1px solid var(--hub-line);
   background: var(--hub-panel);
   backdrop-filter: blur(12px);
@@ -1503,6 +1545,10 @@ body::before {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .journal-grid-full {
+    grid-template-columns: 1fr;
+  }
+
   .mod-header,
   .mod-layout,
   .article-layout {
@@ -1610,7 +1656,7 @@ body::before {
   }
 
   .hub-page {
-    padding: 0.75rem;
+    padding: var(--hub-mobile-pad);
   }
 
   .hub-page-grid {
@@ -1710,7 +1756,7 @@ body::before {
 
   .page-shell,
   .section-shell {
-    padding: 0.75rem;
+    padding: var(--hub-mobile-pad);
   }
 
   .page-intro,
@@ -1720,13 +1766,61 @@ body::before {
   .mod-layout,
   .article-layout,
   .related-section {
-    padding: 1.25rem;
+    padding: var(--hub-mobile-panel-pad);
   }
 
   .build-grid,
   .journal-grid,
   .journal-grid-full {
     grid-template-columns: 1fr;
+  }
+
+  .page-intro h1,
+  .category-intro h1,
+  .article-header h1,
+  .mod-header h1 {
+    font-size: clamp(2.75rem, 13vw, 4.25rem);
+  }
+
+  .article-deck,
+  .page-intro > p:last-child,
+  .category-intro > p:last-child,
+  .mod-description {
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .journal-card-copy {
+    padding: 0.85rem 1rem 1.1rem;
+  }
+
+  .journal-meta {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.45rem 0.75rem;
+  }
+
+  .journal-meta time {
+    grid-column: 1 / -1;
+  }
+
+  .journal-card h3 {
+    font-size: clamp(1.45rem, 7vw, 2rem);
+  }
+
+  .article-body {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .article-feature {
+    aspect-ratio: 16 / 9;
+  }
+
+  .article-feature img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .mod-row {
