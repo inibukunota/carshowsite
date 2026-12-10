@@ -7,6 +7,9 @@ const { embedded = false } = Astro.props;
 const frames = Array.from({ length: 16 }, (_, index) =>
   `/images/360/frame-${String(index + 1).padStart(2, '0')}.webp`,
 );
+const mobileFrames = Array.from({ length: 16 }, (_, index) =>
+  `/images/360/mobile/frame-${String(index + 1).padStart(2, '0')}.webp`,
+);
 ---
 
 {embedded ? (
@@ -24,6 +27,7 @@ const frames = Array.from({ length: 16 }, (_, index) =>
         width="1600"
         height="900"
         draggable="false"
+        decoding="async"
         fetchpriority={embedded ? 'high' : 'auto'}
         data-viewer-image
       />
@@ -81,6 +85,7 @@ const frames = Array.from({ length: 16 }, (_, index) =>
           width="1600"
           height="900"
           draggable="false"
+          decoding="async"
           fetchpriority="auto"
           data-viewer-image
         />
@@ -112,7 +117,11 @@ const frames = Array.from({ length: 16 }, (_, index) =>
   </section>
 )}
 
-<script type="application/json" data-viewer-frames set:html={JSON.stringify(frames)}></script>
+<script
+  type="application/json"
+  data-viewer-frames
+  set:html={JSON.stringify({ desktop: frames, mobile: mobileFrames })}
+></script>
 
 <script>
   const viewers = document.querySelectorAll('[data-car-viewer]');
@@ -138,12 +147,18 @@ const frames = Array.from({ length: 16 }, (_, index) =>
     )
       return;
 
-    let frames: string[] = [];
+    let frameSets: { desktop: string[]; mobile: string[] } = {
+      desktop: [],
+      mobile: [],
+    };
     try {
-      frames = JSON.parse(framesElement.textContent ?? '[]');
+      frameSets = JSON.parse(framesElement.textContent ?? '{}');
     } catch {
-      frames = [];
+      frameSets = { desktop: [], mobile: [] };
     }
+    const mobileViewport = window.matchMedia('(max-width: 700px), (pointer: coarse)');
+    let frames = mobileViewport.matches ? frameSets.mobile : frameSets.desktop;
+    if (!frames?.length) frames = frameSets.desktop;
     if (!frames.length) return;
 
     let current = 0;
@@ -152,6 +167,8 @@ const frames = Array.from({ length: 16 }, (_, index) =>
     let dragging = false;
     let pendingFrame = 0;
     let animationFrame = 0;
+    const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    const pixelsPerFrame = coarsePointer ? 18 : 28;
 
     const normalizeFrame = (index: number) =>
       ((index % frames.length) + frames.length) % frames.length;
@@ -169,6 +186,14 @@ const frames = Array.from({ length: 16 }, (_, index) =>
         'aria-label',
         `360 degree car viewer. Frame ${current + 1} of ${frames.length}.`,
       );
+    };
+
+    const updateFrameSet = () => {
+      const nextFrames = mobileViewport.matches ? frameSets.mobile : frameSets.desktop;
+      if (!nextFrames?.length) return;
+      frames = nextFrames;
+      current = normalizeFrame(current);
+      showFrame(current);
     };
 
     const queueFrame = (index: number) => {
@@ -207,7 +232,7 @@ const frames = Array.from({ length: 16 }, (_, index) =>
     stage.addEventListener('pointermove', (event) => {
       if (!dragging) return;
       const distance = event.clientX - pointerStart;
-      const frameDelta = Math.round(distance / 28);
+      const frameDelta = Math.round(distance / pixelsPerFrame);
       queueFrame(pointerFrame - frameDelta);
     });
 
@@ -220,6 +245,7 @@ const frames = Array.from({ length: 16 }, (_, index) =>
 
     stage.addEventListener('pointerup', endDrag);
     stage.addEventListener('pointercancel', endDrag);
+    mobileViewport.addEventListener('change', updateFrameSet);
 
     frames.forEach((frame) => {
       const preload = new Image();

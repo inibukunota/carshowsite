@@ -481,9 +481,19 @@ h3 {
   min-height: clamp(320px, 57vw, 690px);
   border: 1px solid var(--line);
   background: #15171a;
-  touch-action: pan-y;
+  touch-action: none;
   user-select: none;
   cursor: grab;
+}
+
+@media (pointer: coarse) {
+  .viewer-stage {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .viewer-stage.is-dragging {
+    touch-action: none;
+  }
 }
 
 .viewer-stage::before,
